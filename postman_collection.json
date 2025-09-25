@@ -1,0 +1,442 @@
+{
+	"info": {
+		"_postman_id": "comfyui-workflow-backend",
+		"name": "ComfyUI Workflow Backend API",
+		"description": "Complete API collection for ComfyUI workflow backend service",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"health"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Readiness Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/health/ready",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"health",
+								"ready"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Workflows",
+			"item": [
+				{
+					"name": "Upload Workflow",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"chat_id\": \"test_chat_123\",\n  \"workflow_data\": {\n    \"nodes\": [\n      {\n        \"id\": 1,\n        \"class_type\": \"LoadImage\",\n        \"title\": \"Load Image\",\n        \"inputs\": {\n          \"image\": \"example.jpg\"\n        }\n      },\n      {\n        \"id\": 2,\n        \"class_type\": \"KSampler\",\n        \"title\": \"KSampler\",\n        \"inputs\": {\n          \"seed\": 12345,\n          \"steps\": 20,\n          \"cfg\": 7.0\n        }\n      },\n      {\n        \"id\": 3,\n        \"class_type\": \"SaveImage\",\n        \"title\": \"Save Image\",\n        \"inputs\": {\n          \"filename_prefix\": \"generated\"\n        }\n      }\n    ],\n    \"links\": [\n      {\n        \"from\": 1,\n        \"to\": 2,\n        \"from_slot\": 0,\n        \"to_slot\": 0\n      },\n      {\n        \"from\": 2,\n        \"to\": 3,\n        \"from_slot\": 0,\n        \"to_slot\": 0\n      }\n    ]\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/workflows/upload",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"workflows",
+								"upload"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Workflow by Chat ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/workflows/{{chat_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"workflows",
+								"{{chat_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List All Workflows",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/workflows",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"workflows"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Workflow",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/workflows/{{chat_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"workflows",
+								"{{chat_id}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Conversations",
+			"item": [
+				{
+					"name": "Get Conversation",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/conversations/{{chat_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"conversations",
+								"{{chat_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Conversation Summary",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/conversations/{{chat_id}}/summary",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"conversations",
+								"{{chat_id}}",
+								"summary"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Conversation Messages",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/conversations/{{chat_id}}/messages?limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"conversations",
+								"{{chat_id}}",
+								"messages"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10",
+									"description": "Limit number of messages returned"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List All Conversations",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/conversations",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"conversations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Search Conversations",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/conversations/search?query=workflow",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"conversations",
+								"search"
+							],
+							"query": [
+								{
+									"key": "query",
+									"value": "workflow",
+									"description": "Search query"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Conversation",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/conversations/{{chat_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"conversations",
+								"{{chat_id}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Conversations Count",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/conversations/stats/count",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"conversations",
+								"stats",
+								"count"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "WebSocket Examples",
+			"item": [
+				{
+					"name": "WebSocket Connection Info",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Check WebSocket Messages Saved",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/conversations/{{chat_id}}/messages",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"conversations",
+								"{{chat_id}}",
+								"messages"
+							]
+						},
+						"description": "Use this to check if WebSocket messages are being saved to conversation storage"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Sample Workflows",
+			"item": [
+				{
+					"name": "Text to Image Workflow",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"chat_id\": \"text_to_image_workflow\",\n  \"workflow_data\": {\n    \"nodes\": [\n      {\n        \"id\": 1,\n        \"class_type\": \"CLIPTextEncode\",\n        \"title\": \"CLIP Text Encode (Prompt)\",\n        \"inputs\": {\n          \"text\": \"A beautiful landscape with mountains and lakes\",\n          \"clip\": [2, 0]\n        }\n      },\n      {\n        \"id\": 2,\n        \"class_type\": \"CheckpointLoaderSimple\",\n        \"title\": \"Load Checkpoint\",\n        \"inputs\": {\n          \"ckpt_name\": \"v1-5-pruned-emaonly.ckpt\"\n        }\n      },\n      {\n        \"id\": 3,\n        \"class_type\": \"KSampler\",\n        \"title\": \"KSampler\",\n        \"inputs\": {\n          \"seed\": 12345,\n          \"steps\": 20,\n          \"cfg\": 7.0,\n          \"sampler_name\": \"euler\",\n          \"scheduler\": \"normal\",\n          \"denoise\": 1.0,\n          \"model\": [2, 0],\n          \"positive\": [1, 0],\n          \"negative\": [4, 0],\n          \"latent_image\": [5, 0]\n        }\n      },\n      {\n        \"id\": 4,\n        \"class_type\": \"CLIPTextEncode\",\n        \"title\": \"CLIP Text Encode (Negative)\",\n        \"inputs\": {\n          \"text\": \"blurry, low quality, distorted\",\n          \"clip\": [2, 0]\n        }\n      },\n      {\n        \"id\": 5,\n        \"class_type\": \"EmptyLatentImage\",\n        \"title\": \"Empty Latent Image\",\n        \"inputs\": {\n          \"width\": 512,\n          \"height\": 512,\n          \"batch_size\": 1\n        }\n      },\n      {\n        \"id\": 6,\n        \"class_type\": \"VAEDecode\",\n        \"title\": \"VAE Decode\",\n        \"inputs\": {\n          \"samples\": [3, 0],\n          \"vae\": [2, 2]\n        }\n      },\n      {\n        \"id\": 7,\n        \"class_type\": \"SaveImage\",\n        \"title\": \"Save Image\",\n        \"inputs\": {\n          \"filename_prefix\": \"ComfyUI\",\n          \"images\": [6, 0]\n        }\n      }\n    ],\n    \"links\": [\n      {\n        \"from\": 1,\n        \"to\": 3,\n        \"from_slot\": 0,\n        \"to_slot\": 6\n      },\n      {\n        \"from\": 2,\n        \"to\": 1,\n        \"from_slot\": 1,\n        \"to_slot\": 1\n      },\n      {\n        \"from\": 2,\n        \"to\": 3,\n        \"from_slot\": 0,\n        \"to_slot\": 0\n      },\n      {\n        \"from\": 2,\n        \"to\": 4,\n        \"from_slot\": 1,\n        \"to_slot\": 1\n      },\n      {\n        \"from\": 2,\n        \"to\": 6,\n        \"from_slot\": 2,\n        \"to_slot\": 1\n      },\n      {\n        \"from\": 4,\n        \"to\": 3,\n        \"from_slot\": 0,\n        \"to_slot\": 7\n      },\n      {\n        \"from\": 5,\n        \"to\": 3,\n        \"from_slot\": 0,\n        \"to_slot\": 8\n      },\n      {\n        \"from\": 6,\n        \"to\": 7,\n        \"from_slot\": 0,\n        \"to_slot\": 0\n      }\n    ]\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/workflows/upload",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"workflows",
+								"upload"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Image Upscaling Workflow",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"chat_id\": \"image_upscaling_workflow\",\n  \"workflow_data\": {\n    \"nodes\": [\n      {\n        \"id\": 1,\n        \"class_type\": \"LoadImage\",\n        \"title\": \"Load Image\",\n        \"inputs\": {\n          \"image\": \"input_image.jpg\"\n        }\n      },\n      {\n        \"id\": 2,\n        \"class_type\": \"ImageUpscaleWithModel\",\n        \"title\": \"Upscale Image\",\n        \"inputs\": {\n          \"upscale_model\": [3, 0],\n          \"image\": [1, 0]\n        }\n      },\n      {\n        \"id\": 3,\n        \"class_type\": \"UpscaleModelLoader\",\n        \"title\": \"Load Upscale Model\",\n        \"inputs\": {\n          \"model_name\": \"4x_ESRGAN.pth\"\n        }\n      },\n      {\n        \"id\": 4,\n        \"class_type\": \"SaveImage\",\n        \"title\": \"Save Upscaled Image\",\n        \"inputs\": {\n          \"filename_prefix\": \"upscaled\",\n          \"images\": [2, 0]\n        }\n      }\n    ],\n    \"links\": [\n      {\n        \"from\": 1,\n        \"to\": 2,\n        \"from_slot\": 0,\n        \"to_slot\": 1\n      },\n      {\n        \"from\": 3,\n        \"to\": 2,\n        \"from_slot\": 0,\n        \"to_slot\": 0\n      },\n      {\n        \"from\": 2,\n        \"to\": 4,\n        \"from_slot\": 0,\n        \"to_slot\": 0\n      }\n    ]\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/workflows/upload",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"workflows",
+								"upload"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Image Inpainting Workflow",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"chat_id\": \"image_inpainting_workflow\",\n  \"workflow_data\": {\n    \"nodes\": [\n      {\n        \"id\": 1,\n        \"class_type\": \"LoadImage\",\n        \"title\": \"Load Image\",\n        \"inputs\": {\n          \"image\": \"input_image.jpg\"\n        }\n      },\n      {\n        \"id\": 2,\n        \"class_type\": \"LoadImage\",\n        \"title\": \"Load Mask\",\n        \"inputs\": {\n          \"image\": \"mask_image.jpg\"\n        }\n      },\n      {\n        \"id\": 3,\n        \"class_type\": \"CheckpointLoaderSimple\",\n        \"title\": \"Load Checkpoint\",\n        \"inputs\": {\n          \"ckpt_name\": \"v1-5-pruned-emaonly.ckpt\"\n        }\n      },\n      {\n        \"id\": 4,\n        \"class_type\": \"CLIPTextEncode\",\n        \"title\": \"CLIP Text Encode (Prompt)\",\n        \"inputs\": {\n          \"text\": \"A beautiful garden with flowers\",\n          \"clip\": [3, 0]\n        }\n      },\n      {\n        \"id\": 5,\n        \"class_type\": \"CLIPTextEncode\",\n        \"title\": \"CLIP Text Encode (Negative)\",\n        \"inputs\": {\n          \"text\": \"blurry, low quality\",\n          \"clip\": [3, 0]\n        }\n      },\n      {\n        \"id\": 6,\n        \"class_type\": \"KSampler\",\n        \"title\": \"KSampler\",\n        \"inputs\": {\n          \"seed\": 12345,\n          \"steps\": 20,\n          \"cfg\": 7.0,\n          \"sampler_name\": \"euler\",\n          \"scheduler\": \"normal\",\n          \"denoise\": 1.0,\n          \"model\": [3, 0],\n          \"positive\": [4, 0],\n          \"negative\": [5, 0],\n          \"latent_image\": [7, 0]\n        }\n      },\n      {\n        \"id\": 7,\n        \"class_type\": \"VAEEncodeForInpaint\",\n        \"title\": \"VAE Encode For Inpaint\",\n        \"inputs\": {\n          \"pixels\": [1, 0],\n          \"vae\": [3, 2],\n          \"mask\": [2, 0]\n        }\n      },\n      {\n        \"id\": 8,\n        \"class_type\": \"VAEDecode\",\n        \"title\": \"VAE Decode\",\n        \"inputs\": {\n          \"samples\": [6, 0],\n          \"vae\": [3, 2]\n        }\n      },\n      {\n        \"id\": 9,\n        \"class_type\": \"SaveImage\",\n        \"title\": \"Save Inpainted Image\",\n        \"inputs\": {\n          \"filename_prefix\": \"inpainted\",\n          \"images\": [8, 0]\n        }\n      }\n    ],\n    \"links\": [\n      {\n        \"from\": 1,\n        \"to\": 7,\n        \"from_slot\": 0,\n        \"to_slot\": 0\n      },\n      {\n        \"from\": 2,\n        \"to\": 7,\n        \"from_slot\": 0,\n        \"to_slot\": 2\n      },\n      {\n        \"from\": 3,\n        \"to\": 4,\n        \"from_slot\": 1,\n        \"to_slot\": 1\n      },\n      {\n        \"from\": 3,\n        \"to\": 5,\n        \"from_slot\": 1,\n        \"to_slot\": 1\n      },\n      {\n        \"from\": 3,\n        \"to\": 6,\n        \"from_slot\": 0,\n        \"to_slot\": 0\n      },\n      {\n        \"from\": 3,\n        \"to\": 7,\n        \"from_slot\": 2,\n        \"to_slot\": 1\n      },\n      {\n        \"from\": 3,\n        \"to\": 8,\n        \"from_slot\": 2,\n        \"to_slot\": 1\n      },\n      {\n        \"from\": 4,\n        \"to\": 6,\n        \"from_slot\": 0,\n        \"to_slot\": 6\n      },\n      {\n        \"from\": 5,\n        \"to\": 6,\n        \"from_slot\": 0,\n        \"to_slot\": 7\n      },\n      {\n        \"from\": 6,\n        \"to\": 8,\n        \"from_slot\": 0,\n        \"to_slot\": 0\n      },\n      {\n        \"from\": 7,\n        \"to\": 6,\n        \"from_slot\": 0,\n        \"to_slot\": 8\n      },\n      {\n        \"from\": 8,\n        \"to\": 9,\n        \"from_slot\": 0,\n        \"to_slot\": 0\n      }\n    ]\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/workflows/upload",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"workflows",
+								"upload"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "chat_id",
+			"value": "test_chat_123",
+			"type": "string"
+		}
+	]
+}
